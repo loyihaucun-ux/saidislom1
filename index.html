@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>VoxelCraft</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+<div id="app"></div>
+
+<div id="hud">
+  <div id="info"></div>
+  <div id="crosshair"></div>
+  <div id="mineWrap"><div id="mineBar"></div></div>
+  <div id="hearts"></div>
+  <div id="itemName"></div>
+  <div id="hotbar"></div>
+</div>
+<div id="toast"></div>
+
+<div id="title" class="screen">
+  <div class="menu">
+    <h1>VOXELCRAFT</h1>
+    <p class="sub">3D voxel sandbox</p>
+    <button id="btnNewSurv">New World — Survival</button>
+    <button id="btnNewCre">New World — Creative</button>
+    <button id="btnContinue">Continue Saved World</button>
+    <button id="btnHelp">How to Play</button>
+    <p id="errmsg"></p>
+  </div>
+</div>
+
+<div id="pause" class="screen hidden">
+  <div class="menu">
+    <h2>Paused</h2>
+    <button id="btnResume">Resume</button>
+    <button id="btnSave">Save Game</button>
+    <button id="btnLoad">Load Game</button>
+    <button id="btnMode">Mode</button>
+    <button id="btnDist">Render Distance</button>
+    <button id="btnHelp2">How to Play</button>
+    <button id="btnQuit">Save &amp; Quit to Title</button>
+  </div>
+</div>
+
+<div id="help" class="screen hidden">
+  <div class="panel helpPanel">
+    <h2>How to Play</h2>
+    <h3>Desktop</h3>
+    <p><b>WASD</b> move · <b>Space</b> jump · <b>Shift</b> sprint (descend while flying) · <b>Mouse</b> look<br>
+    <b>Hold left click</b> mine · <b>Right click</b> place block · <b>1–9 / wheel</b> choose hotbar slot<br>
+    <b>E</b> inventory &amp; crafting · <b>Esc</b> pause menu · <b>F</b> or double-tap <b>Space</b> fly (Creative only)</p>
+    <h3>Mobile</h3>
+    <p>Left joystick moves, drag the right side of the screen to look. Buttons: ▲ jump, ⛏ hold to mine, ▣ place, 🎒 inventory, ☰ menu, Run toggles sprint, ✈ / ▼ fly up / down (Creative).</p>
+    <h3>Survival</h3>
+    <p>Mine a <b>Log</b> → craft <b>Planks</b> → craft <b>Sticks</b> → craft a <b>Wooden Pickaxe</b>. Stone, Cobblestone and Bricks only drop items when mined with a pickaxe. Falling from high places hurts. Your game autosaves every 30 seconds.</p>
+    <h3>Creative</h3>
+    <p>Unlimited blocks (pick them in the inventory screen), instant mining, flying, no damage.</p>
+    <button id="btnHelpBack">Back</button>
+  </div>
+</div>
+
+<div id="inventory" class="screen hidden">
+  <div class="panel" id="invPanel">
+    <div class="panelHead"><h2>Inventory</h2><button id="btnInvClose">✕ Close</button></div>
+    <div class="invCols">
+      <div class="invLeft">
+        <div id="invGrid" class="grid"></div>
+        <div class="hotLabel">Hotbar</div>
+        <div id="invHot" class="grid"></div>
+        <div class="trashRow"><div class="slot trash" id="trash" title="Trash">🗑</div><small>Hold an item, then tap the bin to delete it</small></div>
+      </div>
+      <div class="invRight">
+        <h3 id="rightTitle"></h3>
+        <div id="craftList"></div>
+        <div id="palette" class="grid"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="loading" class="screen hidden"><div class="menu"><h2>Generating world…</h2></div></div>
+<div id="cursorItem" class="slot hidden"></div>
+
+<div id="touch">
+  <div id="lookpad"></div>
+  <div id="joy"><div id="knob"></div></div>
+  <div id="tbtns">
+    <button id="tMenu" class="tb small">☰</button>
+    <button id="tInv" class="tb small">🎒</button>
+    <button id="tRun" class="tb small">Run</button>
+    <button id="tFly" class="tb small only-creative">✈</button>
+    <button id="tDown" class="tb small only-creative">▼</button>
+    <button id="tPlace" class="tb">▣</button>
+    <button id="tMine" class="tb">⛏</button>
+    <button id="tJump" class="tb">▲</button>
+  </div>
+</div>
+
+<script src="js/lib/three.min.js"></script>
+<script>window.THREE||document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"><\/script>')</script>
+<script src="js/blocks.js"></script>
+<script src="js/world.js"></script>
+<script src="js/inventory.js"></script>
+<script src="js/crafting.js"></script>
+<script src="js/save-system.js"></script>
+<script src="js/player.js"></script>
+<script src="js/controls.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
