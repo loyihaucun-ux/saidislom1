@@ -1,0 +1,47 @@
+/* touch controls (visible only on touch devices while in a game) */
+#touch{display:none;position:fixed;inset:0;z-index:6;pointer-events:none}
+body.touch.ingame #touch{display:block}
+#lookpad{position:absolute;inset:0;pointer-events:auto;touch-action:none}
+#joy{position:absolute;left:calc(22px + env(safe-area-inset-left));bottom:calc(76px + env(safe-area-inset-bottom));width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.4);pointer-events:auto;touch-action:none;z-index:2}
+#knob{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(255,255,255,.45);pointer-events:none}
+#tbtns{position:absolute;right:calc(14px + env(safe-area-inset-right));bottom:calc(76px + env(safe-area-inset-bottom));width:210px;display:flex;flex-wrap:wrap-reverse;justify-content:flex-end;gap:10px;pointer-events:none;z-index:2}
+.tb{pointer-events:auto;touch-action:none;width:64px;height:64px;border-radius:50%;border:2px solid rgba(255,255,255,.55);background:rgba(40,40,50,.55);font-size:26px;display:flex;align-items:center;justify-content:center;padding:0}
+.tb.small{width:46px;height:46px;font-size:15px}
+.tb.on,.tb:active{background:rgba(120,160,255,.7)}
+.only-creative{display:none}
+.creative .only-creative{display:flex}
+/* tablets / small laptops */
+@media (max-width:900px){
+  :root{--slot:44px}
+  .panel{padding:12px}
+}
+/* phones */
+@media (max-width:620px){
+  :root{--slot:38px}
+  .grid{gap:2px}
+  .slot{font-size:20px;border-width:2px}
+  .invCols{flex-direction:column;gap:10px}
+  .invRight{min-width:0}
+  #palette{grid-template-columns:repeat(5,var(--slot))}
+  .menu button,.panel>button,.panelHead button{padding:10px;font-size:16px}
+  #joy{width:110px;height:110px}
+  .tb{width:56px;height:56px}
+  .tb.small{width:42px;height:42px}
+  #tbtns{width:180px}
+  #info{display:none}
+}
+/* landscape phones: very short screens */
+@media (max-height:520px){
+  :root{--slot:36px}
+  .screen{align-items:flex-start}
+  .menu{gap:6px}
+  .menu h1{font-size:34px}
+  .panel{padding:8px}
+  .invCols{flex-direction:row;gap:10px}
+  #invPanel{max-height:100%}
+  #joy{bottom:calc(60px + env(safe-area-inset-bottom));width:100px;height:100px}
+  #tbtns{bottom:calc(60px + env(safe-area-inset-bottom))}
+  #hearts{font-size:15px}
+}
+@media (max-height:520px) and (max-width:620px){.invCols{flex-direction:column}}
+@media (pointer:coarse){button{min-height:40px}}
